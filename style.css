@@ -1,0 +1,169 @@
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #ffcc00;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #c81212;
+    }
+
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card h2 {
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.4rem;
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      text-align: center;
+      padding: 15px 6px;
+      margin-top: 190px;
+      font-size: 0.9rem;
+    }
+    .About{
+        text-align: center;
+        
+
+    }
+    .About h1{
+        font-family: 'Times New Roman', Times, serif;
+        color: red;
+        font-size: 100px;
+        
+    }
+  
+/* --- Radiation-style pulse for the About paragraph --- */
+.para {
+  position: relative;
+  display: block;
+  background: rgba(255, 255, 255, 0.10);
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 800px;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.6rem;
+  font-size: 1rem;
+  overflow: hidden;                 /* keeps rings clipped to the card */
+  --pulse: #ffcc00;                 /* main glow color (matches your theme) */
+  box-shadow: 0 0 0 rgba(255, 204, 0, 0);  /* base for glow animation */
+  animation: paraGlow 3s ease-in-out infinite;
+}
+
+/* Expanding “radiation” rings */
+.para::before,
+.para::after {
+  content: "";
+  position: absolute;
+  inset: -40%;                      /* big circle so edges are smooth */
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255,204,0,.25) 0%, rgba(255,204,0,0) 60%);
+  transform: scale(0.6);
+  opacity: 0;
+  animation: paraRipple 3.2s linear infinite;
+  filter: blur(2px);
+}
+.para::after {
+  animation-delay: 1.6s;            /* stagger second ring */
+}
+
+/* Hover: slightly stronger glow & faster ripple */
+.para:hover {
+  animation-duration: 2.4s;
+}
+.para:hover::before,
+.para:hover::after {
+  animation-duration: 2.6s;
+}
+
+/* Keyframes */
+@keyframes paraGlow {
+  0%   { box-shadow: 0 0 0 0 rgba(255,204,0,0.0); }
+  40%  { box-shadow: 0 0 24px 6px rgba(255,204,0,0.25); }
+  70%  { box-shadow: 0 0 36px 10px rgba(255,204,0,0.35); }
+  100% { box-shadow: 0 0 0 0 rgb(225, 18, 18); }
+}
+
+@keyframes paraRipple {
+  0%   { transform: scale(0.55); opacity: .35; }
+  60%  { opacity: .18; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+/* Optional: a subtle rotating energy sweep */
+.para::marker { content: none; } /* (just to silence some linters) */
+.para > .sweep { display: none; } /* placeholder if you add content later */
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .para, .para::before, .para::after { animation: none !important; }
+  .para { box-shadow: 0 0 18px 4px rgba(255,204,0,0.18); }
+}
+.music {
+  align-items: center;
+   padding: 20px;
+  margin: 20px auto;
+  max-width: 350px;
+}
